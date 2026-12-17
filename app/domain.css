@@ -1,8 +1,0 @@
-.domain-announcement{padding:.9rem 1.25rem;text-align:center;background:#172838;color:#fff}
-.domain-announcement p{margin:.2rem 0;white-space:pre-wrap}
-.domain-account{font:16px/1.5 system-ui,sans-serif;color:#152334;background:#fff;padding:2rem;max-width:38rem;margin:auto}
-.domain-account h1{font-size:2rem;margin:1rem 0}.domain-account h2{font-size:1.35rem}
-.domain-account a{text-decoration:underline;color:#164b79}
-.domain-account form,.domain-account label{display:grid;gap:.4rem;margin:1rem 0}
-.domain-account input,.domain-account textarea{width:100%;padding:.7rem;border:1px solid #8a99a8;border-radius:.35rem;background:#fff}
-.domain-account button{justify-self:start;padding:.55rem 1rem;color:#fff;background:#164b79;border:0;border-radius:.35rem;cursor:pointer}

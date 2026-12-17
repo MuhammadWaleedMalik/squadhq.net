@@ -1,2 +1,5 @@
-import Account from '../account';
-export default function Page() { return <Account admin />; }
+import Portal from "../portal";
+
+export default function Page() {
+  return <Portal admin />;
+}
