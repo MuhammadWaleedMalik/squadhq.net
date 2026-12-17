@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements, useStripe, useElements, CardElement } from "@stripe/react-stripe-js";
-const API_URL = import.meta.env.VITE_REACT_APP_API_URL; 
+const API_URL = process.env.NEXT_PUBLIC_REACT_APP_API_URL; 
 
 const stripePromise = loadStripe("pk_test_51QyXoa2cwOoBDHjfP7ww3jHcFNoqjjGMSqJuFC12ARkenMVmsXm17VYpEi3sj3hsexylHTsfsL0ThlWguTlcvCS000TmHKEIur");
 
@@ -12,7 +12,7 @@ function CheckoutForm() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setLoading(true);
     setMessage("");
@@ -25,6 +25,7 @@ function CheckoutForm() {
 
     try {
       const cardElement = elements.getElement(CardElement);
+      if (!cardElement) { setMessage('Card details are unavailable.'); return; }
       const { paymentMethod, error } = await stripe.createPaymentMethod({
         type: "card",
         card: cardElement,
@@ -32,15 +33,14 @@ function CheckoutForm() {
       });
 
       if (error) {
-        setMessage(error.message);
+        setMessage(error.message || 'Payment details were rejected.');
         setLoading(false);
         return;
       }
 
       const token = localStorage.getItem("token");
-      console.log(token)
 
-const response = fetch(`${API_URL}/api/v1/payment/create`, {
+const response = await fetch(`${API_URL}/api/v1/payment/create`, {
   method: "POST",
   headers: { 
     "Content-Type": "application/json",
@@ -52,6 +52,7 @@ const response = fetch(`${API_URL}/api/v1/payment/create`, {
     country,
   }),
 });
+
       const result = await response.json();
       if (result.success) {
         setMessage("Payment successful! 🎉");
@@ -59,7 +60,7 @@ const response = fetch(`${API_URL}/api/v1/payment/create`, {
         setMessage(`Payment failed: ${result.error}`);
       }
     } catch (error) {
-      setMessage(`Error: ${error.message}`);
+      setMessage(error instanceof Error ? error.message : 'Unable to complete the payment request.');
     } finally {
       setLoading(false);
     }
@@ -84,7 +85,7 @@ const response = fetch(`${API_URL}/api/v1/payment/create`, {
         disabled={!stripe || loading}
         className="w-full bg-blue-600 text-white py-3 rounded-md text-lg font-semibold hover:bg-blue-800 transition"
       >
-        {loading ? "Processing..." : "Pay $100"}
+        {loading ? "Processing..." : "Pay $50"}
       </button>
       
       {message && <p className="mt-3 text-lg font-semibold text-center">{message}</p>}
@@ -92,7 +93,7 @@ const response = fetch(`${API_URL}/api/v1/payment/create`, {
   );
 }
 
-export default function ProCheckoutPage() {
+export default function EnterCheckoutPage() {
   return (
     <Elements stripe={stripePromise}>
       <div className="flex flex-col items-center justify-center min-h-screen bg-gray-900 text-white p-6">

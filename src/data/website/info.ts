@@ -1,10 +1,10 @@
 import { WebsiteInfo } from '../../types';
 
 export const websiteInfo: WebsiteInfo = {
-  name: "TDAR",
+  name: "transfermatch.org",
   slogan: "Your AI-Powered Global Tax & Royalty Data Command Center",
   logo: "/images/assests/logo.png",
-  favicon: "/images/assests/logo.png",
+  favicon: '/transfermatch.png',
   linkedin : "d" ,
   instagram : "d" , 
   mail      : "expert@gmail.com" ,

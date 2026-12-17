@@ -5,26 +5,26 @@ import { LanguageProvider } from './contexts/LanguageContext';
 import Header from './components/Layout/Header';
 import Footer from './components/Layout/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
-import Home from './pages/Home';
-import About from './pages/About';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
-import Privacy from './pages/Privacy';
-import Blog from './pages/Blog';
-import Contact from './pages/Contact';
-import Cookies from './pages/Cookies';
-import Terms from './pages/Terms';
+import Home from './views/Home';
+import About from './views/About';
+import Login from './views/Login';
+import Signup from './views/Signup';
+import Privacy from './views/Privacy';
+import Blog from './views/Blog';
+import Contact from './views/Contact';
+import Cookies from './views/Cookies';
+import Terms from './views/Terms';
 
-import FAQs from './pages/Faqs';
+import FAQs from './views/Faqs';
 
-import AskQuestion from './pages/services/AskQuestion';
-import Accessanduse from './pages/Accessanduse';
-import FileUpload from './pages/services/FileUpload';
-import Pricing from './pages/Pricing';
-import PricingBasic from './pages/PricingBasic';
-import PricingPro from './pages/PricingPro';
-import PricingEnterprise from './pages/PricingEnterprice';
-import DashboardC from './pages/DashboardC';
+import AskQuestion from './views/services/AskQuestion';
+import Accessanduse from './views/Accessanduse';
+import FileUpload from './views/services/FileUpload';
+import Pricing from './views/Pricing';
+import PricingBasic from './views/PricingBasic';
+import PricingPro from './views/PricingPro';
+import PricingEnterprise from './views/PricingEnterprice';
+import DashboardC from './views/DashboardC';
 
 
 

@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Next.js local build and site configuration
+/.next/
+/next-env.d.ts
+/.env.local
